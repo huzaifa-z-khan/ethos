@@ -3,85 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ETHOS ethics simulator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 32 32'%3E%3Cpath d='M2 3C10 3 11 9.5 17 11.7M2 14h14M2 25c8 0 9-6.5 15-8.7' fill='none' stroke='%231c1f24' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='14' r='5.4' fill='%23245b9e'/%3E%3C/svg%3E">
+  <title>ethos. — Decision Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='6' y='23' fill='%23ffffff' font-family='system-ui,-apple-system,sans-serif' font-size='21' font-weight='700' letter-spacing='-0.04em'%3Ee.%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#results">Skip to the assessment</a>
 
-  <header>
-    <div class="brand">
-      <svg viewBox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false">
-        <path d="M2 3C10 3 11 9.5 17 11.7M2 14h14M2 25c8 0 9-6.5 15-8.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-        <circle cx="25" cy="14" r="5"/>
-      </svg>
-      <h1>ETHOS</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <h1>ethos.</h1>
+        <p class="purpose">One business decision, judged by three ethical frameworks.</p>
+      </div>
+      <div class="header-meta">
+        <span class="studio-tag">Decision Studio</span>
+        <span class="header-sep" aria-hidden="true"></span>
+        <button type="button" id="reset">Reset<span class="sr"> scenario</span></button>
+      </div>
     </div>
-    <p class="purpose">One business decision, judged by three ethical frameworks.</p>
-    <div id="scenarios" role="group" aria-label="Scenario"></div>
-    <button type="button" id="reset">Reset<span class="sr"> scenario</span></button>
   </header>
 
-  <main>
-    <form id="inputs" aria-labelledby="inputs-label" autocomplete="off"></form>
+  <main id="workspace">
+    <div class="studio-col">
+      <div class="studio-top">
+        <p class="fiction">Teaching exercise · Fictional scenarios · Estimates, evidence and safeguard statuses are stated assumptions.</p>
 
-    <div id="results" tabindex="-1" aria-label="Assessment" role="region">
-      <p class="fiction">Teaching exercise. Scenarios are fictional; estimates, evidence and safeguard statuses are stated assumptions.</p>
-      <section id="recommendation" aria-labelledby="rec-label"></section>
-      <section id="guide" aria-labelledby="guide-label"></section>
-      <section id="agreement" aria-labelledby="agree-label"></section>
-      <section id="warnings" aria-labelledby="warn-label"></section>
-      <section id="lenses" aria-label="Three ethical frameworks"></section>
-      <section id="tradeoffs" aria-labelledby="trade-label"></section>
-      <section id="conditions" aria-labelledby="cond-label" tabindex="-1"></section>
-
-      <details id="monitoring">
-        <summary>Monitoring before any expansion</summary>
-        <ul id="monitoring-list" class="plain"></ul>
-      </details>
-
-      <details id="method">
-        <summary>Methodology and sources</summary>
-        <div class="prose">
-          <h3>What ETHOS is</h3>
-          <p>ETHOS is a decision aid for learning. It is not a morality calculator, a safety certification, a legal determination, or a substitute for human judgment. It does not read or interpret free text: the results follow from the options you select, and your explanations are quoted back.</p>
-
-          <h3>The three frameworks</h3>
-          <ul>
-            <li><strong>Utilitarianism</strong> compares overall benefits and harms for everyone affected.</li>
-            <li><strong>Rights-based ethics</strong> asks whether the decision respects people's rights and the duties owed to them.</li>
-            <li><strong>Justice and fairness</strong> asks who gains, who carries the burden, and who had a say.</li>
-          </ul>
-          <p>Each framework is judged separately with its own ordered rules. ETHOS never scores, averages or counts votes between them.</p>
-
-          <h3>How the recommendation is chosen</h3>
-          <p>The first matching line applies:</p>
-          <ol id="priorities"></ol>
-          <p>This order puts severe harm, rights and fairness concerns ahead of projected overall benefit. It is the student's proposed precautionary management policy, not a claim that every ethical theory requires it. Severe harm to any group blocks a supportive recommendation, whether or not that group is marked vulnerable.</p>
-
-          <h3>Limits</h3>
-          <ul>
-            <li>ETHOS flags blank answers and obvious placeholders. It cannot tell whether an explanation, pilot plan or safeguard would be adequate in the real world.</li>
-            <li>A safeguard status closes only its own named condition. It never changes the benefit, rights, fairness or evidence inputs.</li>
-            <li>Changing the scope makes evidence unknown again and requires safeguards to be reconfirmed.</li>
-            <li>The financial or operational estimate is shown for context and never affects the assessment.</li>
-          </ul>
-
-          <h3>Sources</h3>
-          <ul>
-            <li><a href="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/">Markkula Center for Applied Ethics, A Framework for Ethical Decision Making</a> (ethical foundation)</li>
-            <li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST, AI Risk Management Framework 1.0</a> (risk governance in context)</li>
-            <li><a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting">NHTSA, Standing General Order on Crash Reporting</a> (cautions about comparing crash data)</li>
-          </ul>
-          <p>These sources inform the approach. The exact rules and thresholds are student-designed simulation assumptions and do not come from the sources.</p>
+        <div class="scenario-bar">
+          <span class="eyebrow" id="scenario-label">Select a business scenario</span>
+          <div id="scenarios" role="group" aria-labelledby="scenario-label"></div>
         </div>
-      </details>
+      </div>
+
+      <div id="results" tabindex="-1" aria-label="Assessment" role="region">
+        <section id="decision-header" aria-labelledby="case-title"></section>
+
+      <section id="recommendation" aria-labelledby="rec-label"></section>
+      <section id="warnings" aria-labelledby="warn-label" hidden></section>
+      <section id="guide" aria-labelledby="guide-label" hidden></section>
+      <section id="lenses-summary" aria-labelledby="lenses-summary-label"></section>
+      <section id="consequences" aria-labelledby="consequences-label"></section>
+
+      <div class="studio-actions">
+        <a class="action-row" href="#details">
+          <span>Detailed reasoning, tradeoffs and safeguards</span>
+          <span class="action-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div id="details" class="details-zone">
+        <div class="details-heading">
+          <span class="eyebrow">Detailed studio view</span>
+        </div>
+
+        <section id="agreement" aria-labelledby="agree-label" class="detail-card"></section>
+        <section id="lenses" aria-labelledby="reasoning-label" class="detail-card"></section>
+        <section id="tradeoffs" aria-labelledby="trade-label" class="detail-card"></section>
+        <section id="conditions" aria-labelledby="cond-label" class="detail-card" tabindex="-1"></section>
+
+        <section id="supporting" aria-labelledby="supporting-label" class="detail-card supporting-card">
+          <h2 id="supporting-label" class="sr">Supporting documentation</h2>
+
+          <details id="trace">
+            <summary>Decision rule trace</summary>
+            <div id="trace-body" class="trace-list"></div>
+          </details>
+
+          <details id="monitoring">
+            <summary>Monitoring before any expansion</summary>
+            <ul id="monitoring-list" class="plain"></ul>
+          </details>
+
+          <details id="method">
+            <summary>Methodology, limits and sources</summary>
+            <div class="prose">
+              <h3>What ETHOS is</h3>
+              <p>ETHOS is a decision aid for learning. It is not a morality calculator, a safety certification, a legal determination, or a substitute for human judgment. It does not read or interpret free text: the results follow from the options you select, and your explanations are quoted back.</p>
+
+              <h3>The three frameworks</h3>
+              <ul>
+                <li><strong>Utilitarianism</strong> compares overall benefits and harms for everyone affected.</li>
+                <li><strong>Rights-based ethics</strong> asks whether the decision respects people's rights and the duties owed to them.</li>
+                <li><strong>Justice and fairness</strong> asks who gains, who carries the burden, and who had a say.</li>
+              </ul>
+              <p>Each framework is judged separately with its own ordered rules. ETHOS never scores, averages or counts votes between them.</p>
+
+              <h3>How the recommendation is chosen</h3>
+              <p>The first matching line applies:</p>
+              <ol id="priorities"></ol>
+              <p>This order puts severe harm, rights and fairness concerns ahead of projected overall benefit. It is the student's proposed precautionary management policy, not a claim that every ethical theory requires it. Severe harm to any group blocks a supportive recommendation, whether or not that group is marked vulnerable.</p>
+
+              <h3>Limits</h3>
+              <ul>
+                <li>ETHOS flags blank answers and obvious placeholders. It cannot tell whether an explanation, pilot plan or safeguard would be adequate in the real world.</li>
+                <li>A safeguard status closes only its own named condition. It never changes the benefit, rights, fairness or evidence inputs.</li>
+                <li>Changing the scope makes evidence unknown again and requires safeguards to be reconfirmed.</li>
+                <li>The financial or operational estimate is shown for context and never affects the assessment.</li>
+              </ul>
+
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/">Markkula Center for Applied Ethics, A Framework for Ethical Decision Making</a> (ethical foundation)</li>
+                <li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST, AI Risk Management Framework 1.0</a> (risk governance in context)</li>
+                <li><a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting">NHTSA, Standing General Order on Crash Reporting</a> (cautions about comparing crash data)</li>
+              </ul>
+              <p>These sources inform the approach. The exact rules and thresholds are student-designed simulation assumptions and do not come from the sources.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+      </div>
     </div>
+
+    <div id="editor-backdrop" class="editor-backdrop" hidden></div>
+    <form id="inputs" aria-labelledby="inputs-label" autocomplete="off" hidden></form>
   </main>
 
   <p id="announcer" class="sr" role="status"></p>
-  <noscript><p class="fiction">ETHOS needs JavaScript to run.</p></noscript>
+  <noscript><p class="fiction noscript-msg">ETHOS needs JavaScript to run.</p></noscript>
 
   <script src="js/engine.js"></script>
   <script src="js/presets.js"></script>
